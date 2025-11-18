@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>温馨提示</title>
+<style>
+    body {
+        overflow: hidden;
+        background: #fffafc;
+        font-family: "微软雅黑";
+    }
+
+    .tip-box {
+        position: absolute;
+        width: 300px;
+        height: 90px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        color: #333;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        transition: opacity 0.4s ease;
+        z-index: 9999;
+    }
+
+    #final-box {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        width: 300px;
+        height: 90px;
+        background: lightpink;
+        border-radius: 15px;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div id="final-box">💗 想你啦 💗</div>
+
+<script>
+const tips = [
+    '多喝水哦~','保持微笑呀','每天都要元气满满','记得吃水果',
+    '保持好心情','好好爱自己','我想你了','梦想成真','期待下一次见面',
+    '顺顺利利','早点休息','愿所有烦恼都消失','别熬夜啦',
+    '今天过得开心嘛','天冷了多穿衣服'
+];
+
+const colors = [
+    'lightpink','skyblue','lightgreen','lavender',
+    'lightyellow','plum','coral','bisque','aquamarine',
+    'mistyrose','honeydew','lavenderblush','oldlace'
+];
+
+let boxes = [];
+
+// 创建 200 个弹窗
+for (let i = 0; i < 200; i++) {
+    let box = document.createElement("div");
+    box.className = "tip-box";
+    box.style.background = colors[Math.floor(Math.random()*colors.length)];
+    box.innerText = tips[Math.floor(Math.random()*tips.length)];
+
+    // 随机位置
+    box.style.left = Math.random() * (window.innerWidth - 300) + "px";
+    box.style.top = Math.random() * (window.innerHeight - 90) + "px";
+
+    document.body.appendChild(box);
+    boxes.push(box);
+}
+
+// 2 秒后按顺序关闭
+setTimeout(() => {
+    let i = 0;
+    let interval = setInterval(() => {
+        if (i < boxes.length) {
+            boxes[i].style.opacity = 0;
+            setTimeout(() => boxes[i].remove(), 400);
+            i++;
+        } else {
+            clearInterval(interval);
+            showFinalBox();
+        }
+    }, 10);
+}, 2000);
+
+// 显示最终提示
+function showFinalBox() {
+    document.getElementById("final-box").style.display = "flex";
+}
+</script>
+
+</body>
+</html>
